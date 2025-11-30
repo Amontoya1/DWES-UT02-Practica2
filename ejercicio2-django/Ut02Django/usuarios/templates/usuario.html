@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios y Pagos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        /* Contenedor flexible para tarjetas */
+        .usuarios-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Cada tarjeta de usuario */
+        .usuario {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+            width: 300px;
+            box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Colores según edad */
+        .mayor { color: green; font-weight: bold; }
+        .menor { color: red; font-weight: bold; }
+
+        /* Colores según estado de pago */
+        .pagado { color: green; }
+        .pendiente { color: red; }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 10px;
+            table-layout: fixed;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 9px;
+            text-align: center;
+        }
+
+        th { background-color: #ddd; }
+    </style>
+</head>
+<body>
+    <h1>Lista de usuarios</h1>
+
+    <div class="usuarios-container">
+        {% for dato in usuarios %}
+        <div class="usuario">
+            <h2>{{ dato.nombre }} {{ dato.apellidos }}</h2>
+            <p><strong>DNI:</strong> {{ dato.dni }}</p>
+            <p><strong>Email:</strong> {{ dato.email }}</p>
+            <p><strong>Teléfono:</strong> {{ dato.telefono }}</p>
+            <p>
+                <strong>Edad:</strong>
+                <span class="{% if dato.edad >= 18 %}mayor{% else %}menor{% endif %}">
+                    {{ dato.edad }}
+                </span>
+            </p>
+
+            <h3>Pagos mensuales</h3>
+            <table>
+                <tr>
+                    <th>Mes</th>
+                    <th>Importe (€)</th>
+                    <th>Estado</th>
+                </tr>
+                {% for pago in dato.pagos_mensuales %}
+                <tr>
+                    <td>{{ pago.mes }}</td>
+                    <td>{{ pago.importe }}</td>
+                    <td class="{% if pago.importe > 0 %}pagado{% else %}pendiente{% endif %}">{{ pago.estado }}</td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <th>Total</th>
+                    <th colspan="2">{{ dato.total_pagado }} €</th>
+                </tr>
+            </table>
+        </div>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
+
+
